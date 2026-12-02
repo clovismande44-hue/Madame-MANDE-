@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux anniversaire 🎂</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 18px 12px 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(150deg, #fff5f4, #f7d6d3, #eab5b0);
+      font-family: Georgia, serif;
+      color: #2a1e20;
+      overflow-x: hidden;
+    }
+    .box-card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1.5px solid #ecc4c8;
+      border-radius: 22px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 16px 38px rgba(112, 28, 39, 0.16);
+    }
+    .hide { display: none !important; }
+    .tag {
+      display: inline-block;
+      background: #fcebe9;
+      color: #701c27;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 21px;
+      color: #701c27;
+      font-weight: normal;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .msg-box {
+      background: #fff7f6;
+      border-left: 4px solid #701c27;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin: 12px 0;
+    }
+    .msg-box p + p { margin-top: 8px; }
+
+    /* Gâteau & bougies */
+    .cake-area {
+      background: #fff8f8;
+      border: 1px solid #efd0d3;
+      border-radius: 16px;
+      padding: 16px 10px;
+      margin: 12px 0 14px;
+    }
+    .candles-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      height: 58px;
+      margin-bottom: 4px;
+    }
+    .candle-item {
+      position: relative;
+      width: 12px;
+      height: 34px;
+      border-radius: 5px 5px 2px 2px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #e63946 4px, #e63946 8px);
+      cursor: pointer;
+    }
+    .flame-dot {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 19px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7b2, #f5a623 60%, #ff5400);
+      box-shadow: 0 0 10px rgba(255, 165, 0, 0.9);
+      animation: blinkFlame 0.3s infinite alternate;
+    }
+    @keyframes blinkFlame {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.92) rotate(3deg); }
+    }
+    .candle-item.blown .flame-dot { display: none; }
+    .cake-layer-1 {
+      width: 140px; height: 22px; margin: 0 auto;
+      border-radius: 10px 10px 3px 3px;
+      background: #962635; color: #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cake-layer-2 {
+      width: 170px; height: 24px; margin: 0 auto;
+      background: #b83344; color: #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cake-layer-3 {
+      width: 200px; height: 28px; margin: 0 auto;
+      border-radius: 0 0 14px 14px;
+      background: #701c27; color: #fff; font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .info-txt {
+      font-size: 13px;
+      color: #701c27;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Boutons & zone qui bouge */
+    .btn-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      align-items: center;
+    }
+    button, .wa-link {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #701c27;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+    }
+    .b-main, .wa-link {
+      background: #701c27;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .b-sec {
+      background: #ffffff;
+      color: #701c27;
+      font-weight: bold;
+    }
+    .dodge-zone {
+      position: relative;
+      height: 165px;
+      width: 100%;
+      background: #fff9f9;
+      border: 1px dashed #e0b4b9;
+      border-radius: 14px;
+      margin: 10px 0 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px;
+    }
+    .b-run {
+      background: #ffffff;
+      color: #701c27;
+      font-weight: bold;
+      width: auto;
+      min-width: 120px;
+      padding: 10px 14px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dfbfc3;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* Mini-jeu */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #fcebe9;
+      color: #701c27;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .play-area {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #fff3f4;
+      border: 1.5px solid #e6b8bd;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .tap-obj {
+      position: absolute;
+      font-size: 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Illusion d'optique douce (effet de profondeur léger) */
+    .soft-illusion {
+      width: 150px;
+      height: 150px;
+      margin: 12px auto 14px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        #fcebe9 0px,
+        #fcebe9 10px,
+        #701c27 10px,
+        #701c27 13px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s ease;
+    }
+    .soft-illusion.pulse { transform: scale(1.06); }
+    .soft-core {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #701c27;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Diapo */
+    .slide-box {
+      background: #fff8f8;
+      border: 1.5px solid #ecc4c8;
+      border-radius: 16px;
+      padding: 16px 12px;
+      margin: 10px 0 14px;
+    }
+    .slide-ico { font-size: 36px; margin-bottom: 8px; }
+    .slide-txt { font-size: 14px; line-height: 1.55; min-height: 42px; margin-bottom: 10px; }
+    .slide-nav { display: flex; gap: 8px; justify-content: center; }
+    .slide-nav button { width: auto; padding: 7px 14px; font-size: 13px; }
+
+    .conf-piece {
+      position: fixed;
+      top: -12px;
+      width: 8px;
+      height: 12px;
+      z-index: 40;
+      pointer-events: none;
+      animation: dropConf 2.4s linear forwards;
+    }
+    @keyframes dropConf {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box-card">
+    <!-- 1. GÂTEAU -->
+    <div id="pCake">
+      <div class="tag">Étape 1 • Le Gâteau 🎂</div>
+      <h1>Joyeux anniversaire 🎊🕯️</h1>
+      <p>Fais un vœu et éteins les 4 bougies en appuyant dessus ou sur le bouton.</p>
+      <div class="cake-area">
+        <div class="candles-wrap" id="candlesList">
+          <div class="candle-item" onclick="hitCandle(this)"><div class="flame-dot"></div></div>
+          <div class="candle-item" onclick="hitCandle(this)"><div class="flame-dot"></div></div>
+          <div class="candle-item" onclick="hitCandle(this)"><div class="flame-dot"></div></div>
+          <div class="candle-item" onclick="hitCandle(this)"><div class="flame-dot"></div></div>
+        </div>
+        <div class="cake-layer-1">✨ JOYEUX ✨</div>
+        <div class="cake-layer-2">🎂 ANNIVERSAIRE 🎂</div>
+        <div class="cake-layer-3">💖 À TOI 💖</div>
+        <div class="info-txt" id="cakeInfo">4 bougies allumées 🔥</div>
+      </div>
+      <div class="btn-col">
+        <button class="b-main" onclick="blowAllNow()">Souffler les bougies 💨🔥</button>
+        <button class="b-sec hide" id="btnSlideCake" onclick="showSlides('cake')">Voir le diaporama 🖼️✨</button>
+      </div>
+    </div>
+
+    <!-- 2. QUESTIONS FUYANTES -->
+    <div class="hide" id="pQuest">
+      <div class="tag" id="qTag">Étape 2 • Question 1 / 3 🤔</div>
+      <h1 id="qHead">As-tu une idée du cadeau ? 🎁❓</h1>
+      <p id="qSub">Écris ton idée si tu en as une, ou tente d'appuyer sur l'autre bouton 😄</p>
+      <div id="ideaWrap">
+        <input type="text" id="ideaVal" placeholder="Ton idée ou ton pronostic... 💭" />
+      </div>
+      <p class="info-txt" id="qHint">Les boutons farceurs bougent quand tu approches 😜</p>
+      <div class="dodge-zone" id="dZone">
+        <button class="b-main" id="bYes" onclick="stepQuestion()">J'ai une idée / Continuer 💡😍</button>
+        <button class="b-run" id="bNo" onmouseover="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">Aucune idée 🙈</button>
+      </div>
+      <button class="b-sec" onclick="stepQuestion()">Passer cette question ⏭️</button>
+    </div>
+
+    <!-- 3. MINI-JEU -->
+    <div class="hide" id="pGame">
+      <div class="tag">Étape 3 • Mini-Jeu 🎯</div>
+      <h1>Attrape 6 cœurs &amp; cadeaux 💖🎁</h1>
+      <p>Touche les icônes qui apparaissent avant qu'elles ne partent (12s) ⏱️</p>
+      <div class="hud-bar">
+        <span id="gScoreTxt">Score : 0 / 6 💖</span>
+        <span id="gTimeTxt">Temps : 12s</span>
+      </div>
+      <div class="play-area" id="playField"></div>
+      <div class="btn-col">
+        <button class="b-main" onclick="runGame()">Démarrer le jeu 🎮</button>
+        <button class="b-sec hide" id="btnSlideGame" onclick="showSlides('game')">Voir le diaporama 🖼️🎉</button>
+        <button class="b-sec" onclick="showSlides('game')">Passer au diaporama ⏭️</button>
+      </div>
+    </div>
+
+    <!-- 4. PETITE ILLUSION D'OPTIQUE -->
+    <div class="hide" id="pIllusion">
+      <div class="tag">Étape 4 • Petit clin d'œil 👀</div>
+      <h1>Un petit effet visuel ✨</h1>
+      <p>Regarde le centre : les anneaux semblent légèrement s'écarter ou se rapprocher.</p>
+      <div class="soft-illusion" id="softRing" onclick="pulseRing()">
+        <div class="soft-core">✨</div>
+      </div>
+      <div class="btn-col">
+        <button class="b-main" onclick="showSlides('illusion')">Voir le diaporama suivant 🖼️</button>
+        <button class="b-sec" onclick="pulseRing()">Tester l'effet ✨</button>
+      </div>
+    </div>
+
+    <!-- DIAPORAMA INTERMÉDIAIRE -->
+    <div class="hide" id="pSlides">
+      <div class="tag" id="sTag">Diaporama ✨</div>
+      <h1 id="sTitle">Un petit moment pour toi 💖</h1>
+      <div class="slide-box">
+        <div class="slide-ico" id="sIco">🎂</div>
+        <div class="slide-txt" id="sTxt"></div>
+        <div class="slide-nav">
+          <button class="b-sec" onclick="changeSlide(-1)">◀ Précédent</button>
+          <button class="b-sec" onclick="changeSlide(1)">Suivant ▶</button>
+        </div>
+      </div>
+      <button class="b-main" id="sNextBtn" onclick="afterSlides()">Continuer 🚀</button>
+    </div>
+
+    <!-- 5. FIN & ENVOI WHATSAPP RÉEL -->
+    <div class="hide" id="pEnd">
+      <div class="tag">Fin • Joyeux anniversaire 🥹❤️</div>
+      <h1>Joyeux anniversaire 🎊🥳</h1>
+      <div class="msg-box">
+        <p><strong>Je voulais te faire passer un moment drôle et différent pour ton anniversaire, avec tout mon cœur.</strong></p>
+        <p>Je tiens à toi et je serai là pour toi. Que cette nouvelle année t'apporte paix, joie et bonheur ✨💖</p>
+      </div>
+      <textarea id="endWish" placeholder="Écris ton petit mot ou ton vœu pour moi... 💌"></textarea>
+      <div class="btn-col">
+        <button class="b-main" onclick="goWhatsApp()">Envoyer sur WhatsApp 💬❤️</button>
+        <a class="wa-link hide" id="directWaLink" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp maintenant 💬</a>
+        <button class="b-sec" onclick="burst(45)">Encore des confettis 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = "22664414494";
+    let blownTotal = 0;
+    const maxCandles = 4;
+    let qPos = 0;
+    let runCount = 0;
+    let savedIdea = "";
+    let savedWantKnow = "Oui, je veux savoir ! 🤩💖";
+    let savedSerious = "Oui, je veux qu'on avance ensemble ❤️";
+    let gPts = 0;
+    let gClock = null;
+    let gSpawner = null;
+    let deckName = "cake";
+    let sIdx = 0;
+
+    const qList = [
+      {
+        tag: "Étape 2 • Question 1 / 3 🤔",
+        head: "As-tu une idée du cadeau ? 🎁❓",
+        sub: "Écris ton idée si tu en as une, ou tente d'appuyer sur l'autre bouton 😄",
+        idea: true,
+        yes: "J'ai une idée / Continuer 💡😍",
+        no: "Aucune idée 🙈"
+      },
+      {
+        tag: "Étape 2 • Question 2 / 3 🔥",
+        head: "Est-ce que tu veux savoir ? 👀🎁",
+        sub: "Le suspense est là... tu veux vraiment savoir ce que c'est ? 😏",
+        idea: false,
+        yes: "Oui, je veux savoir ! 🤩💖",
+        no: "Non ça va 🙄"
+      },
+      {
+        tag: "Étape 2 • Question 3 / 3 💍",
+        head: "Tu veux qu'on construise ensemble ? ❤️",
+        sub: "Une petite question sincère au milieu du jeu ✨",
+        idea: false,
+        yes: "Oui, je veux qu'on avance ensemble ❤️",
+        no: "Je réfléchis 🙈"
+      }
+    ];
+
+    const runWords = ["Trop lent 😂", "Raté 😜", "Il fuit 🏃‍♀️💨", "Toujours pas 😅", "Clique en haut 😍"];
+
+    const decks = {
+      cake: {
+        tag: "Diaporama 1 • Après le gâteau 🎂",
+        title: "Que ton vœu se réalise ✨",
+        next: "Passer aux questions 👀",
+        items: [
+          { ico: "🎂", txt: "Une nouvelle bougie soufflée, une nouvelle année pleine de belles promesses." },
+          { ico: "🎉", txt: "Que cette année t'apporte beaucoup de sourires, de paix et de réussite." },
+          { ico: "💖", txt: "Tu comptes beaucoup et je te souhaite le meilleur." }
+        ]
+      },
+      game: {
+        tag: "Diaporama 2 • Après le mini-jeu 🎮",
+        title: "Bien joué pour les réflexes ⚡",
+        next: "Continuer vers la suite ✨",
+        items: [
+          { ico: "🎯", txt: "Tu as assuré sur le mini-jeu !" },
+          { ico: "🎁", txt: "Le suspense reste intact... encore un petit passage avant la fin." },
+          { ico: "✨", txt: "On continue, tu arrives bientôt au bout 😄" }
+        ]
+      },
+      illusion: {
+        tag: "Diaporama 3 • Avant la fin ✨",
+        title: "On arrive au mot final 🥹❤️",
+        next: "Aller au mot de la fin 🥹❤️",
+        items: [
+          { ico: "💖", txt: "Merci d'avoir joué le jeu jusqu'ici." },
+          { ico: "🥹", txt: "Derrière les blagues, il y a une vraie affection pour toi." },
+          { ico: "🎊", txt: "Prête pour le dernier mot et l'envoi sur WhatsApp ?" }
+        ]
+      }
+    };
+
+    function openScreen(id) {
+      ["pCake", "pQuest", "pGame", "pIllusion", "pSlides", "pEnd"].forEach((s) => {
+        document.getElementById(s).classList.add("hide");
+      });
+      document.getElementById(id).classList.remove("hide");
+    }
+
+    function refreshCake() {
+      const left = maxCandles - blownTotal;
+      const el = document.getElementById("cakeInfo");
+      if (left > 0) {
+        el.textContent = left + (left === 1 ? " bougie allumée restante 🔥" : " bougies allumées restantes 🔥");
+      } else {
+        el.textContent = "Toutes les bougies sont éteintes ! Vœu lancé ✨🎉";
+        document.getElementById("btnSlideCake").classList.remove("hide");
+        burst(38);
+      }
+    }
+
+    function hitCandle(node) {
+      if (node.classList.contains("blown")) return;
+      node.classList.add("blown");
+      blownTotal++;
+      burst(10);
+      refreshCake();
+    }
+
+    function blowAllNow() {
+      document.querySelectorAll("#candlesList .candle-item").forEach((c) => {
+        if (!c.classList.contains("blown")) {
+          c.classList.add("blown");
+          blownTotal++;
+        }
+      });
+      refreshCake();
+    }
+
+    function drawQuestion() {
+      const item = qList[qPos];
+      runCount = 0;
+      document.getElementById("qTag").textContent = item.tag;
+      document.getElementById("qHead").textContent = item.head;
+      document.getElementById("qSub").textContent = item.sub;
+      document.getElementById("ideaWrap").classList.toggle("hide", !item.idea);
+      document.getElementById("qHint").textContent = "Les boutons farceurs bougent quand tu approches 😜";
+
+      const yBtn = document.getElementById("bYes");
+      const nBtn = document.getElementById("bNo");
+      yBtn.textContent = item.yes;
+      yBtn.style.transform = "scale(1)";
+
+      nBtn.textContent = item.no;
+      nBtn.style.position = "static";
+      nBtn.style.left = "auto";
+      nBtn.style.top = "auto";
+    }
+
+    function moveNo() {
+      const nBtn = document.getElementById("bNo");
+      const yBtn = document.getElementById("bYes");
+      const zone = document.getElementById("dZone");
+      runCount++;
+
+      const maxX = Math.max(12, zone.clientWidth - nBtn.offsetWidth -
+    
