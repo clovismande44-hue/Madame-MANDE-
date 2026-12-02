@@ -1,0 +1,449 @@
+            <button class="treat-btn" data-treat="Biscuit 🍪" type="button">🍪</button>
+            <button class="treat-btn" data-treat="Poisson 🐟" type="button">🐟</button>
+            <button class="treat-btn" data-treat="Cupcake 🧁" type="button">🧁</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="nextFromKittenBtn" type="button" disabled>
+          Le chaton doit encore manger ses friandises 🐾
+        </button>
+      </div>
+
+      <!-- ÉTAPE 6 : GÂTEAU -->
+      <div class="step" id="step6">
+        <span class="badge">Épreuve 5 • Fais un vœu</span>
+        <h2>Souffle les bougies 🎂</h2>
+        <p class="subtitle">Touche chaque flamme pour les éteindre et faire ton vœu d'anniversaire ✨</p>
+
+        <div class="cake-box">
+          <div class="candles-row" id="candlesRow">
+            <div class="candle" role="button" tabindex="0" aria-label="Éteindre une bougie">
+              <span class="flame"></span><span class="smoke">💨</span>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="Éteindre une bougie">
+              <span class="flame"></span><span class="smoke">💨</span>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="Éteindre une bougie">
+              <span class="flame"></span><span class="smoke">💨</span>
+            </div>
+          </div>
+          <div class="cake-tier-top"></div>
+          <div class="cake-tier-bottom"></div>
+        </div>
+
+        <div class="taunt-box" id="cakeMessage"></div>
+        <button class="btn btn-primary" id="nextFromCakeBtn" type="button" disabled>
+          Éteins toutes les bougies d'abord 🕯️
+        </button>
+      </div>
+
+      <!-- ÉTAPE 7 : COFFRE ET SURPRISE -->
+      <div class="step" id="step7">
+        <span class="badge">Dernière épreuve • Le coffre mystère 🔐</span>
+        <h2>La surprise est presque à toi 🎁</h2>
+        <p class="subtitle">Résous l'énigme et entre le code secret pour ouvrir ton cadeau.</p>
+
+        <div class="hints-list">
+          <div class="hint-item">💡 <strong>Indice :</strong> le code est composé de 4 chiffres.</div>
+          <div class="hint-item">💡 <strong>Autre indice :</strong> demande à la personne qui a préparé cette surprise 😉</div>
+        </div>
+
+        <label class="final-q-label" for="codeInput">Code du coffre</label>
+        <input
+          class="code-input"
+          id="codeInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="••••"
+          aria-label="Code secret à quatre chiffres"
+        />
+        <div class="taunt-box" id="codeMessage"></div>
+        <button class="btn btn-primary" id="unlockBtn" type="button">Ouvrir le coffre 🔓</button>
+
+        <div id="reveal" hidden>
+          <div class="mystery-box">
+            <div class="mystery-title">Surprise ! 🎉</div>
+            <div class="love-big">Joyeux anniversaire mon amour 💖</div>
+            <p class="gift-note">
+              Aujourd'hui, c'est toi la plus belle des surprises.
+              Je te souhaite une année remplie de bonheur, de rires et de beaux moments.
+              Merci d'être dans ma vie. Je t'aime très fort ! ✨
+            </p>
+            <div class="signature">Avec tout mon amour 💕</div>
+          </div>
+
+          <div class="final-q-box">
+            <label class="final-q-label" for="answerInput">
+              Un petit mot pour moi ? 💌
+            </label>
+            <textarea
+              class="answer-input"
+              id="answerInput"
+              placeholder="Écris-moi ta réponse ici…"
+            ></textarea>
+            <button class="btn btn-whatsapp" id="whatsappBtn" type="button">
+              M'envoyer ton petit mot sur WhatsApp 💬
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const totalSteps = 7;
+      let currentStep = 1;
+      let treatsGiven = 0;
+      let soundEnabled = true;
+      let audioContext = null;
+
+      // Modifiez ce code selon votre choix : exactement 4 chiffres.
+      const CODE_SECRET = "1234";
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+      const progressFill = $("#progressFill");
+      const progressText = $("#progressText");
+      const mainCard = $("#mainCard");
+
+      function showStep(stepNumber) {
+        currentStep = stepNumber;
+
+        $$(".step").forEach((step) => step.classList.remove("active"));
+        const nextStep = document.getElementById(`step${stepNumber}`);
+        if (nextStep) nextStep.classList.add("active");
+
+        progressFill.style.width = `${(stepNumber / totalSteps) * 100}%`;
+        progressText.textContent = `${stepNumber} / ${totalSteps}`;
+
+        mainCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function showMessage(element, message) {
+        element.textContent = message;
+        element.classList.add("visible");
+      }
+
+      function playTone(frequency = 660, duration = 0.12) {
+        if (!soundEnabled) return;
+
+        try {
+          audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+          if (audioContext.state === "suspended") audioContext.resume();
+
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+          );
+
+          oscillator.connect(gain);
+          gain.connect(audioContext.destination);
+          oscillator.start();
+          oscillator.stop(audioContext.currentTime + duration);
+        } catch (error) {
+          // Le parcours fonctionne aussi si le navigateur ne prend pas en charge l'audio.
+        }
+      }
+
+      $("#soundToggle").addEventListener("click", (event) => {
+        soundEnabled = !soundEnabled;
+        event.currentTarget.textContent = soundEnabled ? "🔊 Son activé" : "🔇 Son désactivé";
+        if (soundEnabled) playTone();
+      });
+
+      $("#startBtn").addEventListener("click", () => {
+        playTone();
+        showStep(2);
+      });
+
+      // Étape 2 : « Oui » avance ; « Non » s'éloigne dans l'arène.
+      const arena = $("#arena2");
+      const noButton = $("#btn2No");
+      const taunt2 = $("#taunt2");
+      const taunts = [
+        "Oups, essaie encore 😜",
+        "Le bouton préfère jouer à cache-cache 🙈",
+        "Tu vas bien finir par l'attraper ! 💖"
+      ];
+      let tauntIndex = 0;
+
+      function moveNoButton() {
+        const maxX = Math.max(0, arena.clientWidth - noButton.offsetWidth);
+        const maxY = Math.max(0, arena.clientHeight - noButton.offsetHeight);
+        noButton.style.left = `${Math.random() * maxX}px`;
+        noButton.style.top = `${Math.random() * maxY}px`;
+        showMessage(taunt2, taunts[tauntIndex++ % taunts.length]);
+        playTone(420);
+      }
+
+      noButton.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") moveNoButton();
+      });
+      noButton.addEventListener("click", moveNoButton);
+
+      $("#btn2Yes").addEventListener("click", () => {
+        playTone(740);
+        showStep(3);
+      });
+
+      // Étape 3 : toutes les réponses sauf « Pas du tout » sont acceptées.
+      $$(".miss-opt").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.id === "btnNotAtAll") {
+            const box = $("#taunt3");
+            showMessage(box, "Hmm… je suis sûr que tu peux trouver une réponse plus adorable 😘");
+            box.classList.add("shake");
+            setTimeout(() => box.classList.remove("shake"), 450);
+            playTone(300);
+            return;
+          }
+
+          playTone(740);
+          showStep(4);
+        });
+      });
+
+      // Étape 4 : choisir une enveloppe.
+      $$(".envelope-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          $$(".envelope-card").forEach((item) => item.classList.remove("selected"));
+          card.classList.add("selected");
+
+          const note = $("#loveNote");
+          note.textContent = card.dataset.msg;
+          note.style.display = "block";
+          $("#nextFromEnvBtn").style.display = "inline-flex";
+          playTone(660);
+        });
+      });
+
+      $("#nextFromEnvBtn").addEventListener("click", () => showStep(5));
+
+      // Étape 5 : nourrir le chaton avec cinq friandises.
+      $$(".treat-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.classList.contains("used")) return;
+
+          button.classList.add("used");
+          treatsGiven++;
+
+          $("#treatsFill").style.width = `${(treatsGiven / 5) * 100}%`;
+          $("#kittenAvatar").classList.add("happy");
+          $("#kittenSpeech").textContent =
+            treatsGiven < 5
+              ? `${button.dataset.treat} — Miaou, merci ! 😻 (${treatsGiven}/5)`
+              : "Miaou ! Je suis rassasié. Tu peux continuer ! 😸";
+
+          playTone(520 + treatsGiven * 70);
+
+          if (treatsGiven === 5) {
+            $("#nextFromKittenBtn").disabled = false;
+            $("#nextFromKittenBtn").textContent = "Continuer vers le gâteau 🎂";
+          }
+        });
+      });
+
+      $("#nextFromKittenBtn").addEventListener("click", () => {
+        if (treatsGiven === 5) showStep(6);
+      });
+
+      // Étape 6 : toucher ou sélectionner les trois bougies.
+      const candles = $$(".candle");
+      const nextFromCake = $("#nextFromCakeBtn");
+
+      function blowOutCandle(candle) {
+        if (candle.classList.contains("blown")) return;
+
+        candle.classList.add("blown");
+        playTone(500);
+
+        const remaining = candles.filter((item) => !item.classList.contains("blown")).length;
+        if (remaining === 0) {
+          showMessage($("#cakeMessage"), "Ton vœu est lancé… qu'il se réalise ! ✨");
+          nextFromCake.disabled = false;
+          nextFromCake.textContent = "Découvrir la surprise 🎁";
+        }
+      }
+
+      candles.forEach((candle) => {
+        candle.addEventListener("click", () => blowOutCandle(candle));
+        candle.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            blowOutCandle(candle);
+          }
+        });
+      });
+
+      nextFromCake.addEventListener("click", () => {
+        if (candles.every((candle) => candle.classList.contains("blown"))) {
+          showStep(7);
+        }
+      });
+
+      // Étape 7 : ouvrir le coffre.
+      const codeInput = $("#codeInput");
+      const codeMessage = $("#codeMessage");
+
+      codeInput.addEventListener("input", () => {
+        codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 4);
+      });
+
+      function unlockChest() {
+        if (codeInput.value === CODE_SECRET) {
+          showMessage(codeMessage, "Code accepté ! La surprise est à toi 🎉");
+          $("#reveal").hidden = false;
+          $("#unlockBtn").hidden = true;
+          codeInput.hidden = true;
+          $$(".hints-list, #step7 > .subtitle, #step7 > .final-q-label").forEach((item) => {
+            item.hidden = true;
+          });
+
+          playTone(880, 0.25);
+          launchConfetti();
+          $("#reveal").scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showMessage(codeMessage, "Ce n'est pas le bon code. Demande un indice 😉");
+          codeMessage.classList.add("shake");
+          setTimeout(() => codeMessage.classList.remove("shake"), 450);
+          playTone(280);
+          codeInput.focus();
+        }
+      }
+
+      $("#unlockBtn").addEventListener("click", unlockChest);
+      codeInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") unlockChest();
+      });
+
+      // Ouvre WhatsApp avec le message écrit dans la zone de réponse.
+      $("#whatsappBtn").addEventListener("click", () => {
+        const answer = $("#answerInput").value.trim();
+        const text = answer
+          ? `Joyeux anniversaire 💖 Voici mon petit mot : ${answer}`
+          : "Joyeux anniversaire 💖 Je t'envoie plein d'amour !";
+        window.open(
+          `https://wa.me/?text=${encodeURIComponent(text)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      });
+
+      // Particules d'arrière-plan.
+      const bgCanvas = $("#bgCanvas");
+      const bgContext = bgCanvas.getContext("2d");
+      let particles = [];
+
+      function resizeBackground() {
+        const ratio = window.devicePixelRatio || 1;
+        bgCanvas.width = window.innerWidth * ratio;
+        bgCanvas.height = window.innerHeight * ratio;
+        bgContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        particles = Array.from({ length: 45 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: Math.random() * 2.5 + 0.7,
+          speed: Math.random() * 0.45 + 0.12,
+          alpha: Math.random() * 0.55 + 0.2
+        }));
+      }
+
+      function drawBackground() {
+        bgContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        particles.forEach((particle) => {
+          particle.y -= particle.speed;
+          if (particle.y < -5) {
+            particle.y = window.innerHeight + 5;
+            particle.x = Math.random() * window.innerWidth;
+          }
+
+          bgContext.beginPath();
+          bgContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          bgContext.fillStyle = `rgba(255, 209, 230, ${particle.alpha})`;
+          bgContext.fill();
+        });
+
+        requestAnimationFrame(drawBackground);
+      }
+
+      // Confettis lors de l'ouverture du coffre.
+      const confettiCanvas = $("#confettiCanvas");
+      const confettiContext = confettiCanvas.getContext("2d");
+      let confetti = [];
+
+      function resizeConfettiCanvas() {
+        const ratio = window.devicePixelRatio || 1;
+        confettiCanvas.width = window.innerWidth * ratio;
+        confettiCanvas.height = window.innerHeight * ratio;
+        confettiContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function launchConfetti() {
+        const colors = ["#ff4d8d", "#ffd166", "#ffffff", "#4ade80"];
+
+        confetti = Array.from({ length: 150 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: -Math.random() * window.innerHeight * 0.6,
+          size: Math.random() * 8 + 4,
+          speed: Math.random() * 3 + 2,
+          drift: Math.random() * 3 - 1.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360
+        }));
+
+        let frames = 0;
+
+        function drawConfetti() {
+          confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          confetti.forEach((piece) => {
+            piece.y += piece.speed;
+            piece.x += piece.drift;
+            piece.rotation += 4;
+
+            confettiContext.save();
+            confettiContext.translate(piece.x, piece.y);
+            confettiContext.rotate((piece.rotation * Math.PI) / 180);
+            confettiContext.fillStyle = piece.color;
+            confettiContext.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.65);
+            confettiContext.restore();
+          });
+
+          confetti = confetti.filter((piece) => piece.y < window.innerHeight + 20);
+          frames++;
+
+          if (confetti.length && frames < 240) {
+            requestAnimationFrame(drawConfetti);
+          } else {
+            confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+
+        drawConfetti();
+      }
+
+      window.addEventListener("resize", () => {
+        resizeBackground();
+        resizeConfettiCanvas();
+      });
+
+      resizeBackground();
+      resizeConfettiCanvas();
+      drawBackground();
+      showStep(1);
+    })();
+  </script>
+</body>
+</html>
