@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux anniversaire, Madame MANDE ❤️</title>
+  <style>
+    :root { --wine:#701c27; --rose:#fcebe9; --soft:#fff7f6; --text:#2a1e20; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100vh; padding:20px 15px 40px; display:grid; place-items:center;
+      overflow-x:hidden; color:var(--text); font-family:Georgia,serif;
+      background:linear-gradient(145deg,#fff8f7,#fcebe9,#f2cfcc); position:relative;
+    }
+    .card {
+      position:relative; z-index:5; width:min(100%,470px); padding:28px 20px;
+      border-radius:22px; text-align:center; background:#fff;
+      border:1.5px solid #efd0d3; box-shadow:0 18px 45px rgba(112,28,39,.16);
+      animation:fadeIn .5s ease;
+    }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+    .hidden { display:none !important; }
+    h1 { font-size:22px; color:var(--wine); font-weight:normal; margin:8px 0 12px; line-height:1.35; }
+    p { font-size:14.5px; line-height:1.68; margin-bottom:13px; }
+    .box {
+      background:var(--soft); border-left:4px solid var(--wine); border-radius:14px;
+      padding:15px; text-align:left; font-size:14px; line-height:1.72; margin:12px 0 16px;
+    }
+    .box p + p { margin-top:10px; }
+    .stack { display:flex; flex-direction:column; gap:10px; align-items:center; }
+    button {
+      font-family:inherit; font-size:14.5px; padding:12px 18px; border-radius:12px;
+      border:1.5px solid var(--wine); cursor:pointer; width:100%; max-width:340px;
+      transition:transform .18s ease, background .18s ease;
+    }
+    button:active { transform:scale(.97); }
+    .main { background:var(--wine); color:#fff; font-weight:bold; }
+    .alt { background:#fff; color:var(--wine); font-weight:bold; }
+    .reply {
+      background:#fff2f1; border:1px dashed #d89ca3; border-radius:12px;
+      padding:11px; font-size:13.5px; color:var(--wine); margin:10px 0 14px;
+    }
+    img.gift {
+      width:100%; max-width:290px; border-radius:16px; margin:10px auto 14px;
+      display:block; box-shadow:0 10px 24px rgba(112,28,39,.15);
+    }
+    textarea {
+      width:100%; min-height:78px; padding:11px; border-radius:12px;
+      border:1.5px solid #e2c6ca; font-family:inherit; font-size:14px; margin-bottom:12px;
+    }
+    .float { position:fixed; bottom:-30px; pointer-events:none; z-index:1; animation:up 6.5s linear forwards; }
+    @keyframes up { to{transform:translateY(-110vh) rotate(18deg);opacity:0} }
+    .conf { position:fixed; top:-14px; width:9px; height:14px; pointer-events:none; z-index:30; animation:fall 2.6s linear forwards; }
+    @keyframes fall { to{transform:translateY(105vh) rotate(640deg);opacity:0} }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="s1">
+      <div style="font-size:40px">🎂</div>
+      <h1>Joyeux anniversaire, Madame MANDE ❤️</h1>
+      <div class="box">
+        <p>Aujourd'hui est ton jour, et je voulais te souhaiter un merveilleux anniversaire avec tout mon amour et ma sincérité.</p>
+        <p>Je tiens profondément à toi et je te fais la promesse d'être là pour toi : présent, loyal et à tes côtés dans la durée. Tu peux compter sur moi.</p>
+      </div>
+      <div class="stack">
+        <button class="main" onclick="go(2)">Continuer ✨</button>
+        <button class="alt" onclick="confetti(28)">Confettis 🎉</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="s2">
+      <div style="font-size:38px">💍</div>
+      <h1>Notre relation & ton cœur</h1>
+      <p>Est-ce que tu penses et veux réellement être ma femme pour qu'on construise un avenir ensemble ?</p>
+      <div class="reply hidden" id="rBox"></div>
+      <div class="stack">
+        <button class="main" onclick="pickWife('Oui, je le pense et je veux réellement être ta femme ❤️')">Oui, je le pense et je veux réellement être ta femme ❤️</button>
+        <button class="alt" onclick="pickWife('Je le pense sincèrement, avec amour et engagement 💍')">Je le pense sincèrement, avec amour et engagement 💍</button>
+        <button class="main hidden" id="nextGift" onclick="go(3)">Passer à la question sur le cadeau 🎁</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="s3">
+      <div style="font-size:38px">🎁</div>
+      <h1>Est-ce que mon cadeau te plaît ?</h1>
+      <p id="gMsg">Dis-moi sincèrement ce que tu ressens...</p>
+      <div class="stack">
+        <button class="main" onclick="go(4)">Oui, il me plaît beaucoup ! 😍</button>
+        <button class="alt" onclick="gMsg.textContent='Prends ton temps puis clique sur Oui 😉'">Je regarde encore 🙈</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="s4">
+      <div style="font-size:38px">🥹❤️</div>
+      <h1>Joyeux anniversaire, Madame MANDE</h1>
+      <img class="gift" src="./cadeau.jpg" alt="Cadeau pour Madame MANDE" onerror="this.style.display='none'" />
+      <div class="box">
+        <p><strong>Désolé, je sais que ce n'est pas le plus cher, mais j'espère du fond du cœur qu'il te plaira.</strong></p>
+        <p>Je t'aime, je tiens à toi et je serai toujours là pour toi. Que cette nouvelle année t'apporte paix, santé et bonheur.</p>
+      </div>
+      <textarea id="wish" placeholder="Un petit vœu ou un mot pour moi..."></textarea>
+      <div class="stack">
+        <button class="main" onclick="wa()">Envoyer sur WhatsApp 💬</button>
+        <button class="alt" onclick="confetti(40)">Encore des confettis 🎆</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PHONE = "22664414494";
+    let wifeReply = "Oui, je le pense et je veux réellement être ta femme ❤️";
+
+    function go(n) {
+      [1, 2, 3, 4].forEach((i) => document.getElementById("s" + i).classList.add("hidden"));
+      document.getElementById("s" + n).classList.remove("hidden");
+      if (n === 4) confetti(35);
+    }
+
+    function pickWife(txt) {
+      wifeReply = txt;
+      rBox.textContent = "Réponse enregistrée : " + txt;
+      rBox.classList.remove("hidden");
+      nextGift.classList.remove("hidden");
+      confetti(14);
+    }
+
+    function wa() {
+      const w = wish.value.trim();
+      const msg = `Joyeux anniversaire, Madame MANDE ❤️ ! ${wifeReply}. Merci pour ton cadeau.` + (w ? ` Mon vœu : ${w}` : "");
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function confetti(n) {
+      const cols = ["#701c27", "#e63946", "#ff8fa3", "#d49b35", "#fb8500"];
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("div");
+        d.className = "conf";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = cols[(Math.random() * cols.length) | 0];
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2600);
+      }
+    }
+
+    setInterval(() => {
+      const e = document.createElement("div");
+      e.className = "float";
+      e.textContent = ["❤️", "🎈", "✨", "💖"][(Math.random() * 4) | 0];
+      e.style.left = 5 + Math.random() * 90 + "%";
+      e.style.fontSize = 18 + Math.random() * 12 + "px";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 6500);
+    }, 900);
+  </script>
+</body>
+  </html>
+  
