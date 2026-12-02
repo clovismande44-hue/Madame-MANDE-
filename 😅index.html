@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux anniversaire 🎊</title>
+  <style>
+    :root {
+      --wine: #701c27;
+      --rose: #fcebe9;
+      --soft: #fff7f6;
+      --text: #2a1e20;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 24px 16px 44px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: Georgia, serif;
+      background: linear-gradient(145deg, #fff8f7, #fcebe9, #f3d2cf);
+      position: relative;
+    }
+    .card {
+      position: relative;
+      z-index: 5;
+      width: min(100%, 440px);
+      padding: 30px 22px;
+      border-radius: 24px;
+      text-align: center;
+      background: #fff;
+      border: 1.5px solid #efd0d3;
+      box-shadow: 0 18px 42px rgba(112, 28, 39, 0.14);
+      animation: popIn 0.5s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hidden { display: none !important; }
+    .emoji-top {
+      font-size: 46px;
+      display: inline-block;
+      animation: gentleBounce 2.4s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    h1 {
+      font-size: 24px;
+      color: var(--wine);
+      font-weight: normal;
+      margin: 10px 0 14px;
+      line-height: 1.3;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .note {
+      background: var(--soft);
+      border-left: 4px solid var(--wine);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin: 14px 0 20px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--wine);
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .main {
+      background: var(--wine);
+      color: #fff;
+      font-weight: bold;
+    }
+    .alt {
+      background: #fff;
+      color: var(--wine);
+      font-weight: bold;
+    }
+    .picked {
+      background: #fff2f1;
+      border: 1px dashed #d89ca3;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      color: var(--wine);
+      margin: 8px 0 14px;
+    }
+    img.gift {
+      width: 100%;
+      max-width: 270px;
+      border-radius: 16px;
+      margin: 10px auto 16px;
+      display: block;
+      box-shadow: 0 10px 22px rgba(112, 28, 39, 0.14);
+    }
+    textarea {
+      width: 100%;
+      min-height: 74px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e2c6ca;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--wine); }
+    .float {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp 6.5s linear forwards;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(16deg); opacity: 0; }
+    }
+    .conf {
+      position: fixed;
+      top: -14px;
+      width: 9px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 30;
+      animation: fallDown 2.6s linear forwards;
+    }
+    @keyframes fallDown {
+      to { transform: translateY(105vh) rotate(600deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- 1. Mot simple et sincère -->
+    <section id="s1">
+      <div class="emoji-top">🎊</div>
+      <h1>Joyeux anniversaire 🎊</h1>
+      <div class="note">
+        <p>Je voulais te souhaiter un très bel anniversaire, simplement et avec tout mon cœur. Que cette nouvelle année te soit douce, paisible et remplie de belles choses.</p>
+        <p>Tu comptes beaucoup pour moi, et je veux que tu saches que je serai là pour toi.</p>
+      </div>
+      <div class="stack">
+        <button class="main" onclick="go(2)">Continuer ✨</button>
+        <button class="alt" onclick="confetti(30)">Confettis 🎉</button>
+      </div>
+    </section>
+
+    <!-- 2. Deux questions simples -->
+    <section class="hidden" id="s2">
+      <div class="emoji-top">💖</div>
+      <h1>Deux petites questions</h1>
+      <p id="qText">Est-ce que ce petit mot te fait plaisir ?</p>
+      <div class="picked hidden" id="qSummary"></div>
+      <div class="stack" id="q1Btns">
+        <button class="main" onclick="answer1('Oui, ça me touche beaucoup 😊')">Oui, ça me touche beaucoup 😊</button>
+        <button class="alt" onclick="answer1('Beaucoup, merci pour cette attention ❤️')">Beaucoup, merci pour cette attention ❤️</button>
+      </div>
+      <div class="stack hidden" id="q2Btns">
+        <button class="main" onclick="answer2('Oui, je veux qu’on avance ensemble ✨')">Oui, je veux qu’on avance ensemble ✨</button>
+        <button class="alt" onclick="answer2('Je le ressens sincèrement 💖')">Je le ressens sincèrement 💖</button>
+      </div>
+    </section>
+
+    <!-- 3. Le cadeau et le mot de fin -->
+    <section class="hidden" id="s3">
+      <div class="emoji-top">🎁</div>
+      <h1>Pour toi</h1>
+      <img class="gift" src="./cadeau.jpg" alt="Cadeau d'anniversaire" onerror="this.style.display='none'" />
+      <div class="note">
+        <p>J'espère que mon cadeau te plaira. C'est fait avec sincérité, et je te souhaite encore un merveilleux anniversaire.</p>
+      </div>
+      <textarea id="wish" placeholder="Un petit mot pour moi (facultatif)..."></textarea>
+      <div class="stack">
+        <button class="main" onclick="sendWA()">Envoyer sur WhatsApp 💬</button>
+        <button class="alt" onclick="confetti(40)">Encore des confettis 🎊</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PHONE = "22664414494";
+    let ans1 = "Oui, ça me touche beaucoup 😊";
+    let ans2 = "Oui, je veux qu’on avance ensemble ✨";
+
+    function go(n) {
+      [1, 2, 3].forEach((i) => document.getElementById("s" + i).classList.add("hidden"));
+      document.getElementById("s" + n).classList.remove("hidden");
+      if (n === 3) confetti(35);
+    }
+
+    function answer1(txt) {
+      ans1 = txt;
+      qSummary.textContent = "1. " + txt;
+      qSummary.classList.remove("hidden");
+      q1Btns.classList.add("hidden");
+      qText.textContent = "Est-ce que tu as envie qu’on continue à construire quelque chose de beau ensemble ?";
+      q2Btns.classList.remove("hidden");
+      confetti(14);
+    }
+
+    function answer2(txt) {
+      ans2 = txt;
+      go(3);
+    }
+
+    function sendWA() {
+      const w = wish.value.trim();
+      const text =
+        `Joyeux anniversaire 🎊 ! ${ans1} ${ans2}` +
+        (w ? ` — Mon mot : ${w}` : "");
+      window.open(
+        `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+
+    function confetti(n) {
+      const colors = ["#701c27", "#e63946", "#ff8fa3", "#d49b35", "#fb8500"];
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("div");
+        d.className = "conf";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = colors[(Math.random() * colors.length) | 0];
+        d.style.animationDelay = Math.random() * 0.25 + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2900);
+      }
+    }
+
+    setInterval(() => {
+      const e = document.createElement("div");
+      e.className = "float";
+      e.textContent = ["🎊", "❤️", "✨", "💖"][(Math.random() * 4) | 0];
+      e.style.left = 6 + Math.random() * 88 + "%";
+      e.style.fontSize = 18 + Math.random() * 12 + "px";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 6500);
+    }, 900);
+  </script>
+</body>
+</html>
